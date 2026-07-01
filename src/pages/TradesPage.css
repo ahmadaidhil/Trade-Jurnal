@@ -1,0 +1,92 @@
+/* ─── Trades Page ───────────────────────────────────────── */
+
+.trades-page__toolbar {
+  margin-bottom: 20px;
+}
+
+.trades-page__search-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.trades-page__search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  transition: border-color var(--transition-fast);
+}
+
+.trades-page__search:focus-within {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-primary-dim);
+}
+
+.trades-page__search-input {
+  flex: 1;
+  padding: 10px 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+}
+
+.trades-page__search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.trades-page__filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.trades-page__filters {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-primary);
+}
+
+/* Action buttons */
+.trades-page__actions {
+  display: flex;
+  gap: 4px;
+}
+
+.trades-page__actions .btn-icon {
+  width: 32px;
+  height: 32px;
+}
+
+/* Active filter button */
+.btn-secondary.active {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: var(--accent-primary-dim);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .trades-page__search-row {
+    flex-wrap: wrap;
+  }
+
+  .trades-page__search {
+    width: 100%;
+  }
+}

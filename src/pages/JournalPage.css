@@ -1,0 +1,124 @@
+/* ─── Journal Page ──────────────────────────────────────── */
+
+.journal-page__form {
+  margin-bottom: 24px;
+}
+
+/* Mood Selector */
+.journal-page__mood-selector {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.journal-page__mood-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-sm);
+  background: var(--bg-input);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  min-width: 80px;
+}
+
+.journal-page__mood-btn:hover {
+  background: var(--bg-tertiary);
+  border-color: var(--text-muted);
+}
+
+.journal-page__mood-btn.active {
+  background: var(--bg-tertiary);
+}
+
+/* Entries */
+.journal-page__entries {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.journal-page__entry {
+  position: relative;
+}
+
+.journal-page__entry::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--accent-primary), transparent);
+  border-radius: 3px 0 0 3px;
+}
+
+.journal-page__entry-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.journal-page__entry-date {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.journal-page__entry-mood {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.journal-page__entry-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.journal-page__entry-content {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  margin-bottom: 12px;
+}
+
+.journal-page__entry-actions {
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.journal-page__entry:hover .journal-page__entry-actions {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .journal-page__entry-actions {
+    opacity: 1;
+  }
+
+  .journal-page__mood-btn {
+    min-width: 60px;
+    padding: 8px 10px;
+  }
+}

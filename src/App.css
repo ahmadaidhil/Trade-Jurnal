@@ -1,0 +1,29 @@
+/* ─── App Layout ────────────────────────────────────────── */
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  padding: 32px;
+  max-width: 100%;
+  transition: margin-left var(--transition-base);
+}
+
+/* Adjust for collapsed sidebar */
+.sidebar--collapsed ~ .app-main,
+.sidebar--collapsed + .app-main {
+  margin-left: var(--sidebar-collapsed);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .app-main {
+    margin-left: 0;
+    padding: 20px 16px;
+    padding-bottom: 80px; /* Space for mobile nav */
+  }
+}
